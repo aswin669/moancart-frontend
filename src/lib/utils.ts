@@ -7,13 +7,19 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-const moneyFormat = new Intl.NumberFormat(CURRENCY === "INR" ? "en-IN" : "en-US", {
-  style: "currency",
-  currency: CURRENCY,
-});
+const moneyFormat = (options?: Intl.NumberFormatOptions) =>
+  new Intl.NumberFormat(CURRENCY === "INR" ? "en-IN" : "en-US", {
+    style: "currency",
+    currency: CURRENCY,
+    ...options,
+  });
+const exactMoney = moneyFormat();
+const wholeMoney = moneyFormat({ maximumFractionDigits: 0 });
 
+/** Rupees are written without ".00". */
 export function formatMoney(amount: number): string {
-  return moneyFormat.format(amount);
+  const whole = CURRENCY === "INR" && Number.isInteger(amount);
+  return (whole ? wholeMoney : exactMoney).format(amount);
 }
 
 export function formatDate(iso: string): string {

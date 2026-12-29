@@ -16,7 +16,7 @@ npm run dev        # http://localhost:3000
 | Variable | Meaning |
 | --- | --- |
 | `NEXT_PUBLIC_API_URL` | Address of the API |
-| `NEXT_PUBLIC_CURRENCY` | Currency on every price, e.g. `USD` or `INR`. Changes the symbol only, not the amounts. |
+| `NEXT_PUBLIC_CURRENCY` | Currency on every price, e.g. `INR` or `USD`. Changes the symbol only, not the amounts. |
 
 The store's name is in `src/lib/site.ts`, the colours are in `src/app/globals.css`.
 
