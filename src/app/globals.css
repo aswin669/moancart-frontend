@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-raleway), ui-sans-serif, system-ui, sans-serif;
+}
+
+@theme {
+  --color-brand: #004574;
+  --color-brand-dark: #00345a;
+  --color-link: #2f78ad;
+  --color-ink: #1d2a35;
+  --color-muted: #5f6d79;
+  --color-line: #e3eaef;
+  --color-field: #f4f5f6;
+  --color-sky: #d8eefb;
+  --color-danger: #b3261e;
+  --shadow-card: 0 4px 14px rgb(18 74 112 / 0.1);
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 6rem;
+  }
+  body {
+    background: linear-gradient(#e4f5ff, #f8fdff 26rem, #fff 48rem) no-repeat #fff;
+    color: var(--color-ink);
+    -webkit-tap-highlight-color: transparent;
+  }
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-link);
+    outline-offset: 2px;
+  }
+  dialog::backdrop {
+    background: rgb(10 35 55 / 0.45);
+  }
+}
+
+/* The light blue backdrop behind every product picture. */
+@utility product-stage {
+  background: linear-gradient(150deg, #86bcea, #a9d4f7 55%, #b9e1fc);
+}
+
+@utility hero-stage {
+  background:
+    linear-gradient(115deg, transparent 34%, rgb(255 255 255 / 0.5) 47%, transparent 62%),
+    linear-gradient(100deg, #92e1ff, #bfe9fe 50%, #7cc8f8);
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
