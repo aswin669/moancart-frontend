@@ -57,7 +57,39 @@ export interface ShippingAddress {
   country: string;
 }
 
-export interface Order {
+export type ReturnStatus = "REQUESTED" | "APPROVED" | "REJECTED" | "COMPLETED";
+
+export type ReturnReason = "DAMAGED" | "WRONG_ITEM" | "SIZE" | "NOT_AS_DESCRIBED" | "OTHER";
+
+export interface ItemReturn {
+  status: ReturnStatus;
+  qty: number;
+  reason: ReturnReason;
+  /** The store's message to the customer. */
+  reply: string | null;
+  refundAmount: number | null;
+  createdAt: string;
+}
+
+export interface OrderItem {
+  id: string;
+  productId: string | null;
+  name: string;
+  slug: string;
+  image: string;
+  size: string | null;
+  unitPrice: number;
+  qty: number;
+  return: ItemReturn | null;
+}
+
+export interface Tracking {
+  courier: string | null;
+  trackingNumber: string | null;
+  trackingUrl: string | null;
+}
+
+export interface Order extends Tracking {
   id: string;
   orderNumber: string;
   status: OrderStatus;
@@ -68,17 +100,22 @@ export interface Order {
   shippingFee: number;
   total: number;
   address: ShippingAddress;
-  items: Array<{
-    id: string;
-    productId: string | null;
-    name: string;
-    slug: string;
-    image: string;
-    size: string | null;
-    unitPrice: number;
-    qty: number;
-  }>;
+  items: OrderItem[];
   createdAt: string;
+  deliveredAt: string | null;
+}
+
+export interface OrderDetail extends Order {
+  canReturn: boolean;
+  returnUntil: string | null;
+}
+
+export interface ReturnPayload {
+  itemId: string;
+  qty: number;
+  reason: ReturnReason;
+  details: string | null;
+  refundTo: string | null;
 }
 
 export interface Notification {

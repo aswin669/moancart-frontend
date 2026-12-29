@@ -1,9 +1,9 @@
 import type { Banner, Category, Product, ProductSize } from "@/types/catalog";
-import type { Order, OrderStatus } from "@/types/order";
+import type { ItemReturn, Order, OrderItem, OrderStatus, ReturnStatus } from "@/types/order";
 
 export type AdminRole = "OWNER" | "MANAGER" | "ORDERS" | "CATALOG";
 
-type PermissionArea = "dashboard" | "orders" | "customers" | "catalog" | "marketing" | "team" | "activity";
+type PermissionArea = "dashboard" | "orders" | "customers" | "catalog" | "marketing" | "store" | "team" | "activity";
 export type Permission = `${PermissionArea}.${"read" | "write"}`;
 
 export interface AdminUser {
@@ -126,12 +126,56 @@ export interface SupplierOrder {
   costPrice: number | null;
 }
 
-export type AdminOrderItem = Order["items"][number] & SupplierOrder & { supplierUrl: string | null };
+export type AdminOrderItem = OrderItem & SupplierOrder & { supplierUrl: string | null };
 
 export interface AdminOrder extends Order {
   items: AdminOrderItem[];
   customer: { id: string; name: string; email: string };
   nextStatuses: OrderStatus[];
+}
+
+export interface AdminReturn extends ItemReturn {
+  id: string;
+  details: string | null;
+  refundTo: string | null;
+  costRecovered: number | null;
+  /** What the customer paid for these pieces, after the coupon. */
+  paid: number;
+  /** What these pieces cost the store, when known. */
+  cost: number | null;
+  nextStatuses: Array<ReturnDecision["status"]>;
+  item: {
+    productId: string | null;
+    name: string;
+    image: string;
+    size: string | null;
+    supplierOrderNumber: string | null;
+  };
+  order: { id: string; orderNumber: string; total: number; deliveredAt: string | null };
+  customer: { id: string; name: string; email: string; phone: string };
+}
+
+export type ReturnDecision =
+  | { status: Extract<ReturnStatus, "APPROVED" | "REJECTED">; reply: string | null }
+  | {
+      status: Extract<ReturnStatus, "COMPLETED">;
+      reply: string | null;
+      refundAmount: number;
+      costRecovered: number;
+      restock: boolean;
+    };
+
+export interface MonthlyProfit {
+  /** YYYY-MM */
+  month: string;
+  orders: number;
+  sales: number;
+  /** The part of `sales` that has not been delivered yet. */
+  undelivered: number;
+  refunds: number;
+  cost: number;
+  itemsWithoutCost: number;
+  profit: number;
 }
 
 export interface AdminCustomer {
@@ -156,6 +200,8 @@ export interface DashboardData {
   today: { orders: number; sales: number };
   last30Days: { orders: number; sales: number };
   pendingOrders: number;
+  /** Returns waiting for an answer. */
+  openReturns: number;
   customers: number;
   daily: DailySales[];
   lowStock: Array<{ id: string; name: string; image: string; stock: number; soldOutSizes: string[] }>;

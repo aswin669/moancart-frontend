@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE } from "@/lib/site";
+import { HELP_LINKS, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE } from "@/lib/site";
 
 const COLUMNS = [
   {
@@ -20,13 +20,14 @@ const COLUMNS = [
       { href: "/cart", label: "Cart" },
     ],
   },
+  { title: "Help", links: HELP_LINKS },
 ];
 
 /** Phones have the tab bar and menu instead. */
 export function Footer() {
   return (
     <footer className="hidden bg-brand text-white md:block">
-      <div className="mx-auto grid max-w-[1240px] grid-cols-[2fr_1fr_1fr] gap-10 px-8 py-14">
+      <div className="mx-auto grid max-w-[1240px] grid-cols-[2fr_1fr_1fr_1fr] gap-10 px-8 py-14">
         <div>
           <p className="text-2xl font-extrabold tracking-tight">{SITE_NAME}</p>
           <p className="mt-3 max-w-xs text-white/80">{SITE_DESCRIPTION}</p>

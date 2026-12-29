@@ -7,7 +7,7 @@ import { Suspense, useEffect, useRef, type ReactNode } from "react";
 
 import { SearchBar } from "@/components/SearchBar";
 import { useShop } from "@/context/ShopContext";
-import { SITE_NAME } from "@/lib/site";
+import { HELP_LINKS, SITE_NAME } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const LINKS = [
@@ -129,7 +129,7 @@ export function Header() {
         }}
         className="m-0 h-dvh max-h-none w-72 max-w-[85vw] bg-white p-0 text-ink"
       >
-        <div className="flex h-full flex-col p-5">
+        <div className="flex h-full flex-col overflow-y-auto p-5">
           <div className="mb-4 flex items-center justify-between">
             <span className="text-lg font-extrabold text-brand">{SITE_NAME}</span>
             <button
@@ -148,6 +148,13 @@ export function Header() {
                 href={link.href}
                 className="border-b border-line py-3.5 font-semibold last:border-0 hover:text-brand"
               >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+          <nav aria-label="Help" className="mt-6 flex flex-col text-sm">
+            {HELP_LINKS.map((link) => (
+              <Link key={link.href} href={link.href} className="py-2.5 font-medium text-muted hover:text-brand">
                 {link.label}
               </Link>
             ))}

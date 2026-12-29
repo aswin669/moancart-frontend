@@ -7,8 +7,10 @@ import { useCallback } from "react";
 import { useAdmin } from "@/components/admin/AdminContext";
 import { AdminTitle, ConfirmButton, useAction, useToast } from "@/components/admin/parts";
 import { SupplierPanel } from "@/components/admin/SupplierPanel";
+import { TrackingPanel } from "@/components/admin/TrackingPanel";
 import { ORDER_STATUS, OrderStatusBadge } from "@/components/orderStatus";
 import { ProductImage } from "@/components/ProductImage";
+import { ReturnStatusBadge } from "@/components/returnStatus";
 import { Button, EmptyState, FormError, Loading, Panel } from "@/components/ui";
 import { adminApi } from "@/lib/adminApi";
 import { useLoad } from "@/lib/useLoad";
@@ -90,6 +92,14 @@ export function OrderView({ orderNumber }: { orderNumber: string }) {
                       {item.size && `Size ${item.size} · `}
                       {item.qty} × {formatMoney(item.unitPrice)}
                     </p>
+                    {item.return && (
+                      <Link
+                        href={`/admin/returns?search=${order.orderNumber}`}
+                        className="mt-1.5 inline-block hover:underline"
+                      >
+                        <ReturnStatusBadge status={item.return.status} />
+                      </Link>
+                    )}
                   </div>
                   <span className="font-semibold">{formatMoney(item.unitPrice * item.qty)}</span>
                 </li>
@@ -138,6 +148,9 @@ export function OrderView({ orderNumber }: { orderNumber: string }) {
               </ConfirmButton>
               {action.error && <FormError>{action.error}</FormError>}
             </Panel>
+          )}
+          {can("orders.write") && order.status !== "PENDING" && order.status !== "CANCELLED" && (
+            <TrackingPanel order={order} onChange={setData} />
           )}
           <Panel className="text-sm font-medium lining-nums">
             <h2 className="mb-2 text-base font-bold">Deliver to</h2>

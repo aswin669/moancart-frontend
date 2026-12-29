@@ -22,6 +22,8 @@ export function formatMoney(amount: number): string {
   return (whole ? wholeMoney : exactMoney).format(amount);
 }
 
+export const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
+
 export function formatDate(iso: string): string {
   return new Intl.DateTimeFormat("en-GB", {
     day: "numeric",

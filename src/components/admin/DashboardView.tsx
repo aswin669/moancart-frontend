@@ -9,7 +9,7 @@ import { ProductImage } from "@/components/ProductImage";
 import { Button, EmptyState, Loading, Panel } from "@/components/ui";
 import { adminApi } from "@/lib/adminApi";
 import { useLoad } from "@/lib/useLoad";
-import { formatDate, formatMoney } from "@/lib/utils";
+import { formatDate, formatMoney, plural } from "@/lib/utils";
 
 function Stat({ label, value, note, href }: { label: string; value: string; note: string; href: string }) {
   return (
@@ -23,8 +23,6 @@ function Stat({ label, value, note, href }: { label: string; value: string; note
     </Link>
   );
 }
-
-const orders = (n: number) => `${n} ${n === 1 ? "order" : "orders"}`;
 
 export function DashboardView() {
   const { data, error, reload } = useLoad(adminApi.dashboard);
@@ -40,17 +38,25 @@ export function DashboardView() {
   return (
     <>
       <AdminTitle title="Dashboard" />
+      {data.openReturns > 0 && (
+        <Link
+          href="/admin/returns?status=REQUESTED"
+          className="mb-5 block rounded-2xl bg-amber-100 px-5 py-4 text-sm font-semibold lining-nums text-amber-900 hover:underline"
+        >
+          {plural(data.openReturns, "return")} waiting for your answer
+        </Link>
+      )}
       <div className="grid grid-cols-2 gap-3 md:gap-5 xl:grid-cols-4">
         <Stat
           label="Sales today"
           value={formatMoney(data.today.sales)}
-          note={orders(data.today.orders)}
+          note={plural(data.today.orders, "order")}
           href="/admin/orders"
         />
         <Stat
           label="Last 30 days"
           value={formatMoney(data.last30Days.sales)}
-          note={`${orders(data.last30Days.orders)}, without cancelled`}
+          note={`${plural(data.last30Days.orders, "order")}, without cancelled`}
           href="/admin/orders"
         />
         <Stat

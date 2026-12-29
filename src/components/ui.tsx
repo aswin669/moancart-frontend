@@ -1,7 +1,16 @@
 import Link from "next/link";
-import type { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode } from "react";
+import type {
+  ButtonHTMLAttributes,
+  InputHTMLAttributes,
+  ReactNode,
+  SelectHTMLAttributes,
+  TextareaHTMLAttributes,
+} from "react";
 
 import { cn } from "@/lib/utils";
+
+const CONTROL =
+  "block w-full rounded-xl border border-line bg-field px-3.5 text-base font-medium focus:border-link focus:bg-white focus:outline-none";
 
 export function buttonClass(variant: "primary" | "outline" = "primary", className?: string) {
   return cn(
@@ -31,9 +40,36 @@ export function Field({
     <label className={cn("block text-sm font-semibold", className)}>
       {label}
       <input
-        className="mt-1.5 block h-11 w-full rounded-xl border border-line bg-field px-3.5 text-base font-medium focus:border-link focus:bg-white focus:outline-none"
+        className={cn(CONTROL, "mt-1.5 h-11")}
         {...props}
       />
+    </label>
+  );
+}
+
+export function SelectField({
+  label,
+  children,
+  ...props
+}: SelectHTMLAttributes<HTMLSelectElement> & { label: string }) {
+  return (
+    <label className="block text-sm font-semibold">
+      {label}
+      <select className={cn(CONTROL, "mt-1.5 h-11")} {...props}>
+        {children}
+      </select>
+    </label>
+  );
+}
+
+export function TextAreaField({
+  label,
+  ...props
+}: TextareaHTMLAttributes<HTMLTextAreaElement> & { label: string }) {
+  return (
+    <label className="block text-sm font-semibold">
+      {label}
+      <textarea className={cn(CONTROL, "mt-1.5 py-2.5")} {...props} />
     </label>
   );
 }

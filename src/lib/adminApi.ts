@@ -7,6 +7,7 @@ import type {
   AdminCustomer,
   AdminOrder,
   AdminProduct,
+  AdminReturn,
   AdminReview,
   AdminRole,
   AdminUser,
@@ -14,11 +15,14 @@ import type {
   CategoryPayload,
   CouponPayload,
   DashboardData,
+  MonthlyProfit,
   ProductPayload,
+  ReturnDecision,
   SupplierOrder,
   TeamMember,
 } from "@/types/admin";
-import type { Notification, OrderStatus } from "@/types/order";
+import type { Notification, OrderStatus, Tracking } from "@/types/order";
+import type { StoreSettings } from "@/types/store";
 
 const orderPath = (orderNumber: string) => `/orders/${encodeURIComponent(orderNumber)}`;
 
@@ -34,6 +38,12 @@ export const adminApi = {
     adminRequest<{ password: string }>(`/team/${id}/reset-password`, "POST"),
 
   dashboard: () => adminRequest<DashboardData>("/dashboard"),
+  profit: (months: string) => adminRequest<MonthlyProfit[]>(`/reports/profit?months=${months}`),
+
+  store: () => adminRequest<StoreSettings | null>("/store"),
+  saveStore: (body: StoreSettings) => adminRequest<StoreSettings>("/store", "PATCH", body),
+
+  decideReturn: (id: string, body: ReturnDecision) => adminRequest<AdminReturn>(`/returns/${id}`, "PATCH", body),
 
   product: (id: string) => adminRequest<AdminProduct>(`/products/${id}`),
   createProduct: (body: ProductPayload) => adminRequest<AdminProduct>("/products", "POST", body),
@@ -63,6 +73,8 @@ export const adminApi = {
   order: (orderNumber: string) => adminRequest<AdminOrder>(orderPath(orderNumber)),
   changeOrderStatus: (orderNumber: string, status: OrderStatus) =>
     adminRequest<AdminOrder>(`${orderPath(orderNumber)}/status`, "PATCH", { status }),
+  setTracking: (orderNumber: string, body: Tracking) =>
+    adminRequest<AdminOrder>(`${orderPath(orderNumber)}/tracking`, "PATCH", body),
   setSupplierOrder: (orderNumber: string, itemId: string, body: SupplierOrder) =>
     adminRequest<AdminOrder>(`${orderPath(orderNumber)}/items/${itemId}/supplier`, "PATCH", body),
 

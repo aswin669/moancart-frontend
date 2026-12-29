@@ -9,16 +9,13 @@ import {
   useRef,
   useState,
   type ReactNode,
-  type SelectHTMLAttributes,
-  type TextareaHTMLAttributes,
 } from "react";
 
 import { Button, FormError } from "@/components/ui";
 import { cn, errorMessage } from "@/lib/utils";
 import type { PageMeta } from "@/types/admin";
 
-const CONTROL =
-  "block w-full rounded-xl border border-line bg-field px-3.5 text-base font-medium focus:border-link focus:bg-white focus:outline-none";
+export { SelectField, TextAreaField } from "@/components/ui";
 
 export function AdminTitle({ title, children }: { title: string; children?: ReactNode }) {
   return (
@@ -26,33 +23,6 @@ export function AdminTitle({ title, children }: { title: string; children?: Reac
       <h1 className="text-2xl font-bold md:text-3xl">{title}</h1>
       {children}
     </div>
-  );
-}
-
-export function SelectField({
-  label,
-  children,
-  ...props
-}: SelectHTMLAttributes<HTMLSelectElement> & { label: string }) {
-  return (
-    <label className="block text-sm font-semibold">
-      {label}
-      <select className={cn(CONTROL, "mt-1.5 h-11")} {...props}>
-        {children}
-      </select>
-    </label>
-  );
-}
-
-export function TextAreaField({
-  label,
-  ...props
-}: TextareaHTMLAttributes<HTMLTextAreaElement> & { label: string }) {
-  return (
-    <label className="block text-sm font-semibold">
-      {label}
-      <textarea className={cn(CONTROL, "mt-1.5 py-2.5")} {...props} />
-    </label>
   );
 }
 

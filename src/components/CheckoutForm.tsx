@@ -103,6 +103,17 @@ export function CheckoutForm() {
         <Button type="submit" disabled={busy} className="w-full">
           {busy ? "Placing order..." : "Place order"}
         </Button>
+        <p className="text-center text-xs font-medium text-muted">
+          By ordering you agree to our{" "}
+          <Link href="/terms" target="_blank" className="font-semibold text-link underline underline-offset-4">
+            terms
+          </Link>{" "}
+          and{" "}
+          <Link href="/returns-policy" target="_blank" className="font-semibold text-link underline underline-offset-4">
+            returns policy
+          </Link>
+          .
+        </p>
         <Link href="/cart" className="block text-center text-sm font-semibold text-link underline underline-offset-4">
           Back to cart
         </Link>

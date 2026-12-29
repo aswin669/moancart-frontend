@@ -3,6 +3,7 @@
 import { ListState } from "@/components/admin/ListState";
 import { AdminTitle, FilterSelect, Pager, SearchField } from "@/components/admin/parts";
 import { ORDER_STATUS } from "@/components/orderStatus";
+import { RETURN_STATUS } from "@/components/returnStatus";
 import { adminApi } from "@/lib/adminApi";
 import { ROLES } from "@/lib/adminRoles";
 import { useAdminList } from "@/lib/useAdminList";
@@ -30,6 +31,9 @@ const ACTIONS: Record<string, string> = {
   "banners.delete": "deleted the banner",
   "orders.status": "updated the order",
   "orders.supplier": "noted the Meesho order for",
+  "orders.tracking": "changed the tracking of",
+  "returns.update": "updated the return of",
+  "store.update": "changed the store details:",
   "customers.block": "blocked the customer",
   "customers.unblock": "unblocked the customer",
   "notifications.create": "showed everyone the message",
@@ -43,6 +47,7 @@ const AREAS: Array<[string, string]> = [
   ["", "Everything"],
   ["auth", "Sign-ins"],
   ["orders", "Orders"],
+  ["returns", "Returns"],
   ["products", "Products"],
   ["categories", "Categories"],
   ["reviews", "Reviews"],
@@ -50,6 +55,7 @@ const AREAS: Array<[string, string]> = [
   ["banners", "Banners"],
   ["customers", "Customers"],
   ["notifications", "Messages"],
+  ["store", "Store details"],
   ["team", "Team"],
 ];
 
@@ -59,6 +65,17 @@ const FIELDS: Record<string, string> = {
   supplierUrl: "Meesho link",
   costPrice: "Cost of one piece",
   supplierOrderNumber: "Meesho order number",
+  trackingNumber: "Tracking number",
+  trackingUrl: "Tracking link",
+  reply: "Message",
+  refundAmount: "Refund",
+  costRecovered: "Cost got back",
+  businessName: "Business name",
+  supportHours: "When you answer",
+  grievanceOfficer: "Grievance officer",
+  deliveryTime: "Delivery time",
+  returnDays: "Days to ask for a return",
+  refundDays: "Days to pay a refund",
   categoryName: "Category",
   isDeal: "Deal",
   isFeatured: "Featured",
@@ -92,6 +109,7 @@ function readable(value: string): string {
   if (value === "FIXED") return "amount";
   if (/^\d{4}-\d\d-\d\dT[\d:.]+Z$/.test(value)) return timeFormat.format(new Date(value));
   if (value in ORDER_STATUS) return ORDER_STATUS[value as keyof typeof ORDER_STATUS].label;
+  if (value in RETURN_STATUS) return RETURN_STATUS[value as keyof typeof RETURN_STATUS].label;
   if (value in ROLES) return ROLES[value as keyof typeof ROLES].label;
   return value;
 }

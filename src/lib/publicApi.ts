@@ -8,6 +8,7 @@ import type {
   ProductListMeta,
   ProductQuery,
 } from "@/types/catalog";
+import type { PublicStore } from "@/types/store";
 
 /** Catalogue pages are rendered on the server and reuse an answer this long. */
 const REVALIDATE_SECONDS = 60;
@@ -29,6 +30,11 @@ async function publicRequest<T>(
 
 export async function getHome(): Promise<HomeData> {
   return (await publicRequest<HomeData>("/api/home")).data;
+}
+
+/** Null until the owner has filled in the store details. */
+export async function getStore(): Promise<PublicStore | null> {
+  return (await publicRequest<PublicStore | null>("/api/store")).data;
 }
 
 export async function getPublicCategories(): Promise<Category[]> {
