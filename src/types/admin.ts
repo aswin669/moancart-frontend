@@ -49,6 +49,9 @@ export interface AdminProduct extends Product {
   status: ProductStatus;
   isDeal: boolean;
   isFeatured: boolean;
+  /** Where the store buys it when it is ordered, and for how much. */
+  supplierUrl: string | null;
+  costPrice: number | null;
 }
 
 export interface ProductPayload {
@@ -70,6 +73,8 @@ export interface ProductPayload {
   video: string | null;
   specs: Record<string, string>;
   sizes?: ProductSize[];
+  supplierUrl: string | null;
+  costPrice: number | null;
 }
 
 export interface AdminCategory extends Category {
@@ -114,7 +119,17 @@ export interface AdminReview {
   product: { id: string; name: string; slug: string; image: string };
 }
 
+/** The order placed with the supplier for one item. */
+export interface SupplierOrder {
+  supplierOrderNumber: string | null;
+  /** For one piece. */
+  costPrice: number | null;
+}
+
+export type AdminOrderItem = Order["items"][number] & SupplierOrder & { supplierUrl: string | null };
+
 export interface AdminOrder extends Order {
+  items: AdminOrderItem[];
   customer: { id: string; name: string; email: string };
   nextStatuses: OrderStatus[];
 }

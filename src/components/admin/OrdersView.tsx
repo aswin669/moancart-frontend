@@ -4,6 +4,7 @@ import Link from "next/link";
 
 import { ListState } from "@/components/admin/ListState";
 import { AdminTitle, DataTable, FilterSelect, Pager, SearchField } from "@/components/admin/parts";
+import { SupplierBadge } from "@/components/admin/SupplierPanel";
 import { ORDER_STATUS, OrderStatusBadge } from "@/components/orderStatus";
 import { useAdminList } from "@/lib/useAdminList";
 import { formatDate, formatMoney } from "@/lib/utils";
@@ -56,7 +57,13 @@ export function OrdersView() {
               className: "hidden md:table-cell",
             },
             { header: "Total", cell: (o) => formatMoney(o.total) },
-            { header: "Status", cell: (o) => <OrderStatusBadge status={o.status} /> },
+            { header: "Status", cell: (o) => (
+                <div className="flex flex-col items-start gap-1.5">
+                  <OrderStatusBadge status={o.status} />
+                  <SupplierBadge order={o} />
+                </div>
+              ),
+            },
           ]}
         />
         <Pager meta={meta} onPage={(page) => setParam("page", page)} />

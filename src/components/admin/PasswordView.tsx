@@ -3,7 +3,8 @@
 import type { FormEvent } from "react";
 
 import { AdminTitle, useAction, useToast } from "@/components/admin/parts";
-import { Button, Field, FormError, Panel } from "@/components/ui";
+import { PasswordField } from "@/components/PasswordField";
+import { Button, FormError, Panel } from "@/components/ui";
 import { adminApi } from "@/lib/adminApi";
 
 export function PasswordView() {
@@ -33,25 +34,22 @@ export function PasswordView() {
       <Panel className="max-w-md">
         <p className="mb-4 text-sm font-medium text-muted">Changing it signs you out on every other device.</p>
         <form onSubmit={submit} className="space-y-4">
-          <Field
+          <PasswordField
             label="Current password"
             name="currentPassword"
-            type="password"
             autoComplete="current-password"
             required
           />
-          <Field
+          <PasswordField
             label="New password (at least 8 characters)"
             name="newPassword"
-            type="password"
             autoComplete="new-password"
             minLength={8}
             required
           />
-          <Field
+          <PasswordField
             label="New password again"
             name="repeat"
-            type="password"
             autoComplete="new-password"
             minLength={8}
             required

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 
+import { PasswordField } from "@/components/PasswordField";
 import { Button, buttonClass, Field, FormError, Loading, Panel } from "@/components/ui";
 import { requestPasswordReset, resetPassword } from "@/lib/customerAuth";
 import { errorMessage } from "@/lib/utils";
@@ -105,18 +106,16 @@ export function ResetPasswordForm() {
   return (
     <Panel className="mx-auto max-w-md p-6 md:p-8">
       <form onSubmit={submit} className="space-y-4">
-        <Field
+        <PasswordField
           label="New password (at least 8 characters)"
           name="password"
-          type="password"
           autoComplete="new-password"
           minLength={8}
           required
         />
-        <Field
+        <PasswordField
           label="New password again"
           name="repeat"
-          type="password"
           autoComplete="new-password"
           minLength={8}
           required

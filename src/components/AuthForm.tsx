@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 
+import { PasswordField } from "@/components/PasswordField";
 import { Button, Field, FormError, Panel } from "@/components/ui";
 import { useShop } from "@/context/ShopContext";
 import { loginCustomer, registerCustomer } from "@/lib/customerAuth";
@@ -57,10 +58,9 @@ export function AuthForm({ onDone }: { onDone?: () => void }) {
         {isNew && <Field label="Name" name="name" autoComplete="name" required maxLength={120} />}
         <Field label="Email" name="email" type="email" autoComplete="email" required />
         {isNew && <Field label="Phone (optional)" name="phone" type="tel" autoComplete="tel" />}
-        <Field
+        <PasswordField
           label={isNew ? "Password (at least 8 characters)" : "Password"}
           name="password"
-          type="password"
           autoComplete={isNew ? "new-password" : "current-password"}
           required
           minLength={isNew ? 8 : undefined}

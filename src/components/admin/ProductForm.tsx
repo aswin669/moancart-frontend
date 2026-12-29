@@ -106,6 +106,8 @@ function ProductForm({ product, categories }: { product: AdminProduct | null; ca
         specs: Object.fromEntries(
           names.map((name, i) => [name, values[i]]).filter(([name, value]) => name && value)
         ),
+        supplierUrl: text("supplierUrl") || null,
+        costPrice: text("costPrice") ? Number(text("costPrice")) : null,
         ...(text("sku") ? { sku: text("sku") } : {}),
       };
 
@@ -284,6 +286,31 @@ function ProductForm({ product, categories }: { product: AdminProduct | null; ca
                   <Plus aria-hidden className="size-4" />
                   Add size
                 </Button>
+              </div>
+            </fieldset>
+          </Panel>
+          <Panel>
+            <fieldset>
+              <legend className="text-sm font-semibold">Meesho, if you buy it there when it is ordered</legend>
+              <p className="mt-1 text-sm font-medium text-muted">Only staff see this.</p>
+              <div className="mt-3 grid gap-4 sm:grid-cols-[1fr_10rem]">
+                <Field
+                  label="Meesho link"
+                  name="supplierUrl"
+                  type="url"
+                  placeholder="https://www.meesho.com/…"
+                  defaultValue={product?.supplierUrl ?? ""}
+                  maxLength={1000}
+                />
+                <Field
+                  label="Cost of one piece"
+                  name="costPrice"
+                  type="number"
+                  inputMode="decimal"
+                  step="0.01"
+                  min="0.01"
+                  defaultValue={product?.costPrice ?? ""}
+                />
               </div>
             </fieldset>
           </Panel>

@@ -24,7 +24,7 @@ Customers who forget their password use `/forgot-password`; the API must have an
 
 ## Admin panel
 
-Open `/admin` and sign in. Make the first account in the backend folder with `pnpm admin:create <email>`; it prints a password, which you can change under Password. Add other people and choose their roles under Team; Activity shows who did what. Coupons holds the codes customers type in at the cart, and Reviews lets you hide a review. A product with sizes has its own stock for each size.
+Open `/admin` and sign in. Make the first account in the backend folder with `pnpm admin:create <email>`; it prints a password, which you can change under Password. Add other people and choose their roles under Team; Activity shows who did what. Coupons holds the codes customers type in at the cart, and Reviews lets you hide a review. A product with sizes has its own stock for each size. For products you buy on Meesho when they are ordered, fill in the Meesho link and cost: the order page then shows the profit, opens the product on Meesho, copies the address and keeps the Meesho order number. You place the order on Meesho yourself.
 
 Changes to products, categories and banners reach the shop within about a minute.
 

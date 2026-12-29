@@ -3,6 +3,7 @@
 import type { FormEvent } from "react";
 
 import { useAction } from "@/components/admin/parts";
+import { PasswordField } from "@/components/PasswordField";
 import { Button, Field, FormError, Panel } from "@/components/ui";
 import { loginAdmin } from "@/lib/adminAuth";
 import { SITE_NAME } from "@/lib/site";
@@ -25,7 +26,7 @@ export function AdminLogin() {
         <h1 className="mb-6 text-2xl font-bold">Admin sign in</h1>
         <form onSubmit={submit} className="space-y-4">
           <Field label="Email" name="email" type="email" autoComplete="username" required />
-          <Field label="Password" name="password" type="password" autoComplete="current-password" required />
+          <PasswordField label="Password" name="password" autoComplete="current-password" required />
           {error && <FormError>{error}</FormError>}
           <Button type="submit" disabled={busy} className="w-full">
             Sign in

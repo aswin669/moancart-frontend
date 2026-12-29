@@ -29,6 +29,7 @@ const ACTIONS: Record<string, string> = {
   "banners.update": "changed the banner",
   "banners.delete": "deleted the banner",
   "orders.status": "updated the order",
+  "orders.supplier": "noted the Meesho order for",
   "customers.block": "blocked the customer",
   "customers.unblock": "unblocked the customer",
   "notifications.create": "showed everyone the message",
@@ -55,6 +56,9 @@ const AREAS: Array<[string, string]> = [
 const FIELDS: Record<string, string> = {
   sku: "SKU",
   oldPrice: "Price before offer",
+  supplierUrl: "Meesho link",
+  costPrice: "Cost of one piece",
+  supplierOrderNumber: "Meesho order number",
   categoryName: "Category",
   isDeal: "Deal",
   isFeatured: "Featured",

@@ -15,6 +15,7 @@ import type {
   CouponPayload,
   DashboardData,
   ProductPayload,
+  SupplierOrder,
   TeamMember,
 } from "@/types/admin";
 import type { Notification, OrderStatus } from "@/types/order";
@@ -62,6 +63,8 @@ export const adminApi = {
   order: (orderNumber: string) => adminRequest<AdminOrder>(orderPath(orderNumber)),
   changeOrderStatus: (orderNumber: string, status: OrderStatus) =>
     adminRequest<AdminOrder>(`${orderPath(orderNumber)}/status`, "PATCH", { status }),
+  setSupplierOrder: (orderNumber: string, itemId: string, body: SupplierOrder) =>
+    adminRequest<AdminOrder>(`${orderPath(orderNumber)}/items/${itemId}/supplier`, "PATCH", body),
 
   changeCustomerStatus: (id: string, status: AdminCustomer["status"]) =>
     adminRequest<AdminCustomer>(`/customers/${id}/status`, "PATCH", { status }),

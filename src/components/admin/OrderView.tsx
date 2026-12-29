@@ -6,6 +6,7 @@ import { useCallback } from "react";
 
 import { useAdmin } from "@/components/admin/AdminContext";
 import { AdminTitle, ConfirmButton, useAction, useToast } from "@/components/admin/parts";
+import { SupplierPanel } from "@/components/admin/SupplierPanel";
 import { ORDER_STATUS, OrderStatusBadge } from "@/components/orderStatus";
 import { ProductImage } from "@/components/ProductImage";
 import { Button, EmptyState, FormError, Loading, Panel } from "@/components/ui";
@@ -62,58 +63,61 @@ export function OrderView({ orderNumber }: { orderNumber: string }) {
         <OrderStatusBadge status={order.status} />
       </AdminTitle>
       <div className="grid items-start gap-5 lg:grid-cols-[1fr_20rem]">
-        <Panel>
-          <p className="text-sm font-medium lining-nums text-muted">
-            Placed on {formatDate(order.createdAt)}, cash on delivery
-          </p>
-          <ul className="mt-3 divide-y divide-line border-y border-line">
-            {order.items.map((item) => (
-              <li key={item.id} className="flex items-center gap-4 py-3 text-sm lining-nums">
-                <ProductImage
-                  src={item.image}
-                  alt=""
-                  sizes="56px"
-                  className="size-14 shrink-0 rounded-lg"
-                  imageClassName="p-1"
-                />
-                <div className="min-w-0 flex-1">
-                  {item.productId && can("catalog.read") ? (
-                    <Link href={`/admin/products/${item.productId}`} className="font-bold hover:text-brand">
-                      {item.name}
-                    </Link>
-                  ) : (
-                    <span className="font-bold">{item.name}</span>
-                  )}
-                  <p className="text-xs font-medium text-muted">
-                    {item.size && `Size ${item.size} · `}
-                    {item.qty} × {formatMoney(item.unitPrice)}
-                  </p>
-                </div>
-                <span className="font-semibold">{formatMoney(item.unitPrice * item.qty)}</span>
-              </li>
-            ))}
-          </ul>
-          <dl className="ml-auto mt-4 max-w-xs space-y-2 text-sm font-medium lining-nums">
-            <div className="flex justify-between">
-              <dt className="text-muted">Items</dt>
-              <dd>{formatMoney(order.subtotal)}</dd>
-            </div>
-            {order.discount > 0 && (
-              <div className="flex justify-between gap-3">
-                <dt className="min-w-0 break-words text-muted">Coupon {order.couponCode}</dt>
-                <dd className="whitespace-nowrap">-{formatMoney(order.discount)}</dd>
+        <div className="min-w-0 space-y-5">
+          <Panel>
+            <p className="text-sm font-medium lining-nums text-muted">
+              Placed on {formatDate(order.createdAt)}, cash on delivery
+            </p>
+            <ul className="mt-3 divide-y divide-line border-y border-line">
+              {order.items.map((item) => (
+                <li key={item.id} className="flex items-center gap-4 py-3 text-sm lining-nums">
+                  <ProductImage
+                    src={item.image}
+                    alt=""
+                    sizes="56px"
+                    className="size-14 shrink-0 rounded-lg"
+                    imageClassName="p-1"
+                  />
+                  <div className="min-w-0 flex-1">
+                    {item.productId && can("catalog.read") ? (
+                      <Link href={`/admin/products/${item.productId}`} className="font-bold hover:text-brand">
+                        {item.name}
+                      </Link>
+                    ) : (
+                      <span className="font-bold">{item.name}</span>
+                    )}
+                    <p className="text-xs font-medium text-muted">
+                      {item.size && `Size ${item.size} · `}
+                      {item.qty} × {formatMoney(item.unitPrice)}
+                    </p>
+                  </div>
+                  <span className="font-semibold">{formatMoney(item.unitPrice * item.qty)}</span>
+                </li>
+              ))}
+            </ul>
+            <dl className="ml-auto mt-4 max-w-xs space-y-2 text-sm font-medium lining-nums">
+              <div className="flex justify-between">
+                <dt className="text-muted">Items</dt>
+                <dd>{formatMoney(order.subtotal)}</dd>
               </div>
-            )}
-            <div className="flex justify-between">
-              <dt className="text-muted">Delivery</dt>
-              <dd>{order.shippingFee ? formatMoney(order.shippingFee) : "Free"}</dd>
-            </div>
-            <div className="flex justify-between text-base font-bold">
-              <dt>Total to collect</dt>
-              <dd>{formatMoney(order.total)}</dd>
-            </div>
-          </dl>
-        </Panel>
+              {order.discount > 0 && (
+                <div className="flex justify-between gap-3">
+                  <dt className="min-w-0 break-words text-muted">Coupon {order.couponCode}</dt>
+                  <dd className="whitespace-nowrap">-{formatMoney(order.discount)}</dd>
+                </div>
+              )}
+              <div className="flex justify-between">
+                <dt className="text-muted">Delivery</dt>
+                <dd>{order.shippingFee ? formatMoney(order.shippingFee) : "Free"}</dd>
+              </div>
+              <div className="flex justify-between text-base font-bold">
+                <dt>Total to collect</dt>
+                <dd>{formatMoney(order.total)}</dd>
+              </div>
+            </dl>
+          </Panel>
+          <SupplierPanel order={order} onChange={setData} />
+        </div>
         <div className="space-y-5">
           {order.nextStatuses.length > 0 && (
             <Panel className="space-y-3">
