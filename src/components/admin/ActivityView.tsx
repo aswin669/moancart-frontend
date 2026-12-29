@@ -20,6 +20,11 @@ const ACTIONS: Record<string, string> = {
   "categories.create": "added the category",
   "categories.update": "changed the category",
   "categories.delete": "deleted the category",
+  "reviews.hide": "hid the review of",
+  "reviews.show": "showed the review of",
+  "coupons.create": "added the coupon",
+  "coupons.update": "changed the coupon",
+  "coupons.delete": "deleted the coupon",
   "banners.create": "added the banner",
   "banners.update": "changed the banner",
   "banners.delete": "deleted the banner",
@@ -39,6 +44,8 @@ const AREAS: Array<[string, string]> = [
   ["orders", "Orders"],
   ["products", "Products"],
   ["categories", "Categories"],
+  ["reviews", "Reviews"],
+  ["coupons", "Coupons"],
   ["banners", "Banners"],
   ["customers", "Customers"],
   ["notifications", "Messages"],
@@ -60,6 +67,13 @@ const FIELDS: Record<string, string> = {
   subtitle: "Small text below",
   ctaLabel: "Button text",
   ctaLink: "Button opens",
+  value: "Discount",
+  maxDiscount: "Highest discount",
+  minSubtotal: "Smallest order",
+  startsAt: "First day",
+  expiresAt: "Last day",
+  usageLimit: "Uses in all",
+  perCustomerLimit: "Uses per customer",
 };
 
 const MEDIA = new Set(["image", "gallery", "video", "icon"]);
@@ -70,6 +84,9 @@ function readable(value: string): string {
   if (value === "") return "empty";
   if (value === "true") return "yes";
   if (value === "false") return "no";
+  if (value === "PERCENT") return "percentage";
+  if (value === "FIXED") return "amount";
+  if (/^\d{4}-\d\d-\d\dT[\d:.]+Z$/.test(value)) return timeFormat.format(new Date(value));
   if (value in ORDER_STATUS) return ORDER_STATUS[value as keyof typeof ORDER_STATUS].label;
   if (value in ROLES) return ROLES[value as keyof typeof ROLES].label;
   return value;

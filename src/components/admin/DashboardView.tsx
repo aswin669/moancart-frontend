@@ -98,7 +98,7 @@ export function DashboardView() {
             </Link>
           </div>
           {data.lowStock.length === 0 && (
-            <p className="text-sm font-medium text-muted">Every product has more than 5 in stock.</p>
+            <p className="text-sm font-medium text-muted">Every product and size has enough in stock.</p>
           )}
           <ul className="divide-y divide-line">
             {data.lowStock.map((product) => (
@@ -115,7 +115,9 @@ export function DashboardView() {
                     imageClassName="p-1"
                   />
                   <span className="min-w-0 flex-1 truncate">{product.name}</span>
-                  <StockText stock={product.stock} />
+                  <span className="shrink-0 text-right">
+                    <StockText stock={product.stock} soldOutSizes={product.soldOutSizes} />
+                  </span>
                 </Link>
               </li>
             ))}

@@ -32,6 +32,9 @@ export interface Cart {
   items: CartItem[];
   itemCount: number;
   subtotal: number;
+  /** `problem` says why the code takes nothing off at the moment. */
+  coupon: { code: string; problem: string | null } | null;
+  discount: number;
   shippingFee: number;
   total: number;
 }
@@ -60,6 +63,8 @@ export interface Order {
   status: OrderStatus;
   paymentMethod: "COD";
   subtotal: number;
+  discount: number;
+  couponCode: string | null;
   shippingFee: number;
   total: number;
   address: ShippingAddress;

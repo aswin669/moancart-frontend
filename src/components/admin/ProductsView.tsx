@@ -66,7 +66,7 @@ export function ProductsView() {
           onChange={(v) => setParam("stock", v)}
           options={[
             ["", "Any stock"],
-            ["low", "5 or fewer left"],
+            ["low", "Running low"],
             ["out", "Sold out"],
           ]}
         />
@@ -110,7 +110,16 @@ export function ProductsView() {
                 </>
               ),
             },
-            { header: "Stock", cell: (p) => <StockText stock={p.stock} />, className: "whitespace-nowrap" },
+            {
+              header: "Stock",
+              className: "whitespace-nowrap",
+              cell: (p) => (
+                <StockText
+                  stock={p.stock}
+                  soldOutSizes={p.sizes.filter((size) => size.stock === 0).map((size) => size.name)}
+                />
+              ),
+            },
             {
               header: "Status",
               className: "hidden md:table-cell",

@@ -1,3 +1,4 @@
+import { Star } from "lucide-react";
 import Link from "next/link";
 
 import { ProductImage } from "@/components/ProductImage";
@@ -36,6 +37,14 @@ export function ProductCard({ product, sizes }: { product: Product; sizes: strin
             {product.name}
           </Link>
         </h3>
+        {product.reviewCount > 0 && (
+          <p className="flex items-center gap-1 pt-1 text-[11px] font-semibold lining-nums text-muted md:text-sm">
+            <Star aria-hidden className="size-3 fill-current text-amber-600 md:size-3.5" />
+            <span className="sr-only">Rated </span>
+            {product.rating.toFixed(1)}
+            <span className="sr-only"> out of 5 by </span>({product.reviewCount})
+          </p>
+        )}
         <p className="mt-auto flex flex-wrap items-baseline justify-between gap-x-2 pt-2.5">
           <span className="text-xs font-bold text-brand md:text-lg">{formatMoney(product.price)}</span>
           {product.discount !== null && product.oldPrice !== null && (

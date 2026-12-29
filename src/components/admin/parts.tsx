@@ -250,9 +250,16 @@ export function Badge({ tone, children }: { tone: keyof typeof TONES; children: 
   );
 }
 
-export function StockText({ stock }: { stock: number }) {
+export function StockText({ stock, soldOutSizes = [] }: { stock: number; soldOutSizes?: string[] }) {
   if (stock === 0) return <span className="font-bold text-danger">Sold out</span>;
-  return stock <= 5 ? <span className="font-bold text-amber-800">{stock} left</span> : <>{stock}</>;
+  return (
+    <>
+      {stock <= 5 ? <span className="font-bold text-amber-800">{stock} left</span> : stock}
+      {soldOutSizes.length > 0 && (
+        <span className="block max-w-32 truncate text-xs font-bold text-danger">No {soldOutSizes.join(", ")}</span>
+      )}
+    </>
+  );
 }
 
 /** Open for as long as it is on the page. */

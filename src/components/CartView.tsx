@@ -4,6 +4,7 @@ import { Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
+import { CouponBox } from "@/components/CouponBox";
 import { OrderSummary } from "@/components/OrderSummary";
 import { ProductImage } from "@/components/ProductImage";
 import { QtyStepper } from "@/components/QtyStepper";
@@ -104,7 +105,14 @@ export function CartView() {
           </li>
         ))}
       </ul>
-      <OrderSummary subtotal={cart.subtotal} shippingFee={cart.shippingFee} total={cart.total}>
+      <OrderSummary
+        subtotal={cart.subtotal}
+        discount={cart.discount}
+        couponCode={cart.coupon?.code}
+        shippingFee={cart.shippingFee}
+        total={cart.total}
+      >
+        <CouponBox />
         {canCheckOut ? (
           <Link href="/checkout" className={buttonClass("primary", "w-full")}>
             Check out

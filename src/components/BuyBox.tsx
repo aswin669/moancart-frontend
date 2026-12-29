@@ -22,9 +22,12 @@ export function BuyBox({ product }: { product: Product }) {
   const [needsSize, setNeedsSize] = useState(false);
   const saved = isWishlisted(product.id);
   const soldOut = product.stock === 0;
+  const chosen = product.sizes.find((option) => option.name === size);
+  const waitsForSize = product.sizes.length > 0 && !chosen;
+  const available = chosen?.stock ?? product.stock;
 
   const add = async (thenOpenCart: boolean) => {
-    if (product.sizes.length > 0 && !size) {
+    if (waitsForSize) {
       setNeedsSize(true);
       return;
     }
@@ -42,21 +45,24 @@ export function BuyBox({ product }: { product: Product }) {
           <div className="flex flex-wrap gap-2">
             {product.sizes.map((option) => (
               <label
-                key={option}
-                className="grid h-11 min-w-11 cursor-pointer place-items-center rounded-xl border border-line bg-white px-3 text-sm font-bold lining-nums has-checked:border-brand has-checked:bg-brand has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-link"
+                key={option.name}
+                className="grid h-11 min-w-11 cursor-pointer place-items-center rounded-xl border border-line bg-white px-3 text-sm font-bold lining-nums has-checked:border-brand has-checked:bg-brand has-checked:text-white has-disabled:cursor-not-allowed has-disabled:border-dashed has-disabled:bg-field has-disabled:text-muted has-disabled:line-through has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-link"
               >
                 <input
                   type="radio"
                   name="size"
-                  value={option}
-                  checked={size === option}
+                  value={option.name}
+                  disabled={option.stock === 0}
+                  checked={size === option.name}
                   onChange={() => {
-                    setSize(option);
+                    setSize(option.name);
+                    setQty(Math.min(qty, option.stock));
                     setNeedsSize(false);
                   }}
                   className="sr-only"
                 />
-                {option}
+                {option.name}
+                {option.stock === 0 && <span className="sr-only"> (sold out)</span>}
               </label>
             ))}
           </div>
@@ -67,9 +73,9 @@ export function BuyBox({ product }: { product: Product }) {
         <p className="font-bold text-danger">Out of stock</p>
       ) : (
         <div className="flex items-center gap-4">
-          <QtyStepper qty={qty} max={Math.min(product.stock, MAX_QTY)} label={product.name} onChange={setQty} />
+          <QtyStepper qty={qty} max={Math.min(available, MAX_QTY)} label={product.name} onChange={setQty} />
           <p className="text-sm font-semibold lining-nums text-muted">
-            {product.stock <= 5 ? `Only ${product.stock} left` : "In stock"}
+            {waitsForSize ? "Choose a size" : available <= 5 ? `Only ${available} left` : "In stock"}
           </p>
         </div>
       )}

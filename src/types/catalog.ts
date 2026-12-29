@@ -8,6 +8,11 @@ export interface Category {
   productCount: number;
 }
 
+export interface ProductSize {
+  name: string;
+  stock: number;
+}
+
 export interface Product {
   id: string;
   name: string;
@@ -18,12 +23,16 @@ export interface Product {
   oldPrice: number | null;
   /** Whole percent off, or null when not reduced. */
   discount: number | null;
+  /** For a product with sizes: all sizes together. */
   stock: number;
   image: string;
   gallery: string[];
   video: string | null;
   specs: Record<string, string>;
-  sizes: string[];
+  sizes: ProductSize[];
+  /** Average number of stars; 0 without reviews. */
+  rating: number;
+  reviewCount: number;
   category: { id: string; name: string; slug: string };
 }
 

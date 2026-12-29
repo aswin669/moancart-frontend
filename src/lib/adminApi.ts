@@ -3,13 +3,16 @@ import { adminFetch, adminRequest } from "@/lib/adminHttp";
 import type {
   AdminBanner,
   AdminCategory,
+  AdminCoupon,
   AdminCustomer,
   AdminOrder,
   AdminProduct,
+  AdminReview,
   AdminRole,
   AdminUser,
   BannerPayload,
   CategoryPayload,
+  CouponPayload,
   DashboardData,
   ProductPayload,
   TeamMember,
@@ -47,6 +50,14 @@ export const adminApi = {
   createBanner: (body: BannerPayload) => adminRequest("/banners", "POST", body),
   updateBanner: (id: string, body: BannerPayload) => adminRequest(`/banners/${id}`, "PATCH", body),
   deleteBanner: (id: string) => adminRequest(`/banners/${id}`, "DELETE"),
+
+  coupons: () => adminRequest<AdminCoupon[]>("/coupons"),
+  createCoupon: (body: CouponPayload) => adminRequest("/coupons", "POST", body),
+  updateCoupon: (id: string, body: CouponPayload) => adminRequest(`/coupons/${id}`, "PATCH", body),
+  deleteCoupon: (id: string) => adminRequest(`/coupons/${id}`, "DELETE"),
+
+  setReviewHidden: (id: string, isHidden: boolean) =>
+    adminRequest<AdminReview>(`/reviews/${id}`, "PATCH", { isHidden }),
 
   order: (orderNumber: string) => adminRequest<AdminOrder>(orderPath(orderNumber)),
   changeOrderStatus: (orderNumber: string, status: OrderStatus) =>

@@ -98,6 +98,12 @@ export function OrderView({ orderNumber }: { orderNumber: string }) {
               <dt className="text-muted">Items</dt>
               <dd>{formatMoney(order.subtotal)}</dd>
             </div>
+            {order.discount > 0 && (
+              <div className="flex justify-between gap-3">
+                <dt className="min-w-0 break-words text-muted">Coupon {order.couponCode}</dt>
+                <dd className="whitespace-nowrap">-{formatMoney(order.discount)}</dd>
+              </div>
+            )}
             <div className="flex justify-between">
               <dt className="text-muted">Delivery</dt>
               <dd>{order.shippingFee ? formatMoney(order.shippingFee) : "Free"}</dd>

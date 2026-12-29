@@ -21,6 +21,7 @@ import { Button, EmptyState, Field, FormError, Loading, Panel } from "@/componen
 import { adminApi } from "@/lib/adminApi";
 import { ApiError } from "@/lib/apiError";
 import { useLoad } from "@/lib/useLoad";
+import type { ProductSize } from "@/types/catalog";
 import type { AdminCategory, AdminProduct, ProductPayload, ProductStatus } from "@/types/admin";
 
 /** Without an id: a new product. */
@@ -71,10 +72,12 @@ function ProductForm({ product, categories }: { product: AdminProduct | null; ca
   const [specs, setSpecs] = useState(() =>
     Object.entries(product?.specs ?? {}).map(([name, value], key) => ({ key, name, value }))
   );
+  const [sizes, setSizes] = useState(() => (product?.sizes ?? []).map((size, key) => ({ key, ...size })));
   // The heading follows what was last saved.
   const [shown, setShown] = useState(product);
   // What the shop has now, as far as this form knows.
   const [knownStock, setKnownStock] = useState(product?.stock);
+  const [knownSizes, setKnownSizes] = useState(product?.sizes ?? []);
 
   const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -84,7 +87,10 @@ function ProductForm({ product, categories }: { product: AdminProduct | null; ca
       if (images.length === 0) throw new Error("Add at least one picture");
       const names = form.getAll("specName").map((v) => String(v).trim());
       const values = form.getAll("specValue").map((v) => String(v).trim());
-      const stock = Number(text("stock"));
+      const sizeStocks = form.getAll("sizeStock").map(Number);
+      const newSizes = form
+        .getAll("sizeName")
+        .map((name, i) => ({ name: String(name).trim(), stock: sizeStocks[i] }));
       const payload: ProductPayload = {
         name: text("name"),
         categoryId: text("categoryId"),
@@ -97,7 +103,6 @@ function ProductForm({ product, categories }: { product: AdminProduct | null; ca
         image: images[0],
         gallery: images.slice(1),
         video,
-        sizes: text("sizes").split(",").map((s) => s.trim()).filter(Boolean),
         specs: Object.fromEntries(
           names.map((name, i) => [name, values[i]]).filter(([name, value]) => name && value)
         ),
@@ -105,22 +110,36 @@ function ProductForm({ product, categories }: { product: AdminProduct | null; ca
       };
 
       if (!product) {
-        await adminApi.createProduct({ ...payload, stock });
+        await adminApi.createProduct({
+          ...payload,
+          sizes: newSizes,
+          ...(newSizes.length === 0 ? { stock: Number(text("stock")) } : {}),
+        });
         toast("Product added");
         router.push("/admin/products");
         return;
       }
       // An untouched stock is left out, so sales made meanwhile stay counted.
-      if (stock !== knownStock) Object.assign(payload, { stock, expectedStock: knownStock });
+      if (JSON.stringify(newSizes) !== JSON.stringify(knownSizes)) {
+        Object.assign(payload, { sizes: newSizes, expectedSizes: knownSizes });
+      }
+      const stock = Number(text("stock"));
+      if (newSizes.length === 0 && (stock !== knownStock || knownSizes.length > 0)) {
+        payload.stock = stock;
+        // After removing the sizes, their own stocks are what is compared.
+        if (knownSizes.length === 0) payload.expectedStock = knownStock;
+      }
       try {
         const saved = await adminApi.updateProduct(product.id, payload);
         // When untouched, the field still shows the number the form knew.
-        if (payload.stock !== undefined) setKnownStock(saved.stock);
+        if (payload.stock !== undefined || payload.sizes) setKnownStock(saved.stock);
+        if (payload.sizes) setKnownSizes(saved.sizes);
         setShown(saved);
         toast("Saved");
       } catch (err) {
         if (err instanceof ApiError && typeof err.details?.stock === "number") {
           setKnownStock(err.details.stock);
+          setKnownSizes(err.details.sizes as ProductSize[]);
         }
         throw err;
       }
@@ -202,16 +221,18 @@ function ProductForm({ product, categories }: { product: AdminProduct | null; ca
                 placeholder="No offer"
                 defaultValue={product?.oldPrice ?? ""}
               />
-              <Field
-                label="Stock"
-                name="stock"
-                type="number"
-                inputMode="numeric"
-                step="1"
-                min="0"
-                defaultValue={product?.stock ?? 0}
-                required
-              />
+              {sizes.length === 0 && (
+                <Field
+                  label="Stock"
+                  name="stock"
+                  type="number"
+                  inputMode="numeric"
+                  step="1"
+                  min="0"
+                  defaultValue={knownStock ?? 0}
+                  required
+                />
+              )}
               <Field
                 label="SKU"
                 name="sku"
@@ -221,12 +242,50 @@ function ProductForm({ product, categories }: { product: AdminProduct | null; ca
                 maxLength={60}
               />
             </div>
-            <Field
-              label="Sizes (separate with commas)"
-              name="sizes"
-              placeholder="S, M, L"
-              defaultValue={product?.sizes.join(", ")}
-            />
+            <fieldset>
+              <legend className="text-sm font-semibold">Sizes, each with its own stock</legend>
+              <div className="mt-2 space-y-3">
+                {sizes.map((size, index) => (
+                  <div key={size.key} className="flex items-end gap-2">
+                    <Field
+                      label="Size"
+                      name="sizeName"
+                      defaultValue={size.name}
+                      required
+                      maxLength={40}
+                      autoFocus={size.name === "" && index === sizes.length - 1}
+                      className="min-w-0 flex-1"
+                    />
+                    <Field
+                      label="Stock"
+                      name="sizeStock"
+                      type="number"
+                      inputMode="numeric"
+                      step="1"
+                      min="0"
+                      defaultValue={size.stock}
+                      required
+                      className="min-w-0 flex-1"
+                    />
+                    <button
+                      type="button"
+                      aria-label="Remove this size"
+                      onClick={() => setSizes(sizes.filter((s) => s !== size))}
+                      className="grid size-11 shrink-0 place-items-center rounded-xl text-danger hover:bg-danger/10"
+                    >
+                      <X aria-hidden className="size-5" />
+                    </button>
+                  </div>
+                ))}
+                <Button
+                  variant="outline"
+                  onClick={() => setSizes([...sizes, { key: (sizes.at(-1)?.key ?? -1) + 1, name: "", stock: 0 }])}
+                >
+                  <Plus aria-hidden className="size-4" />
+                  Add size
+                </Button>
+              </div>
+            </fieldset>
           </Panel>
           <Panel>
             <fieldset>

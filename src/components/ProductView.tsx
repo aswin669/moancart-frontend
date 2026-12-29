@@ -5,6 +5,8 @@ import Link from "next/link";
 import { BuyBox } from "@/components/BuyBox";
 import { DiscountBadge, ProductGrid } from "@/components/ProductCard";
 import { ProductGallery } from "@/components/ProductGallery";
+import { ReviewsSection } from "@/components/ReviewsSection";
+import { Stars } from "@/components/Stars";
 import { SectionHeading } from "@/components/ui";
 import { formatMoney } from "@/lib/utils";
 import type { ProductDetail } from "@/types/catalog";
@@ -34,6 +36,12 @@ export function ProductView({ product }: { product: ProductDetail }) {
         </div>
         <div>
           <h1 className="text-2xl font-bold md:text-4xl">{product.name}</h1>
+          {product.reviewCount > 0 && (
+            <a href="#reviews" className="mt-2 inline-flex min-h-8 items-center gap-2 text-sm font-semibold lining-nums text-link hover:text-brand">
+              <Stars rating={product.rating} />
+              {product.rating.toFixed(1)} ({product.reviewCount} {product.reviewCount === 1 ? "review" : "reviews"})
+            </a>
+          )}
           <p className="mt-3 flex items-baseline gap-3 md:mt-4">
             <span className="text-2xl font-bold text-brand md:text-3xl">{formatMoney(product.price)}</span>
             {product.discount !== null && product.oldPrice !== null && (
@@ -59,6 +67,7 @@ export function ProductView({ product }: { product: ProductDetail }) {
           )}
         </div>
       </div>
+      <ReviewsSection key={`reviews-${product.id}`} product={product} />
       {product.related.length > 0 && (
         <section aria-labelledby="related" className="mt-10 md:mt-16">
           <SectionHeading id="related" title="You may also like" href={`/shop?category=${product.category.slug}`} linkLabel="View all" />

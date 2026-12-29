@@ -1,4 +1,4 @@
-import type { Banner, Category, Product } from "@/types/catalog";
+import type { Banner, Category, Product, ProductSize } from "@/types/catalog";
 import type { Order, OrderStatus } from "@/types/order";
 
 export type AdminRole = "OWNER" | "MANAGER" | "ORDERS" | "CATALOG";
@@ -61,6 +61,7 @@ export interface ProductPayload {
   stock?: number;
   /** The stock the form was opened with; refused when it has changed since. */
   expectedStock?: number;
+  expectedSizes?: ProductSize[];
   status: ProductStatus;
   isDeal: boolean;
   isFeatured: boolean;
@@ -68,7 +69,7 @@ export interface ProductPayload {
   gallery: string[];
   video: string | null;
   specs: Record<string, string>;
-  sizes: string[];
+  sizes?: ProductSize[];
 }
 
 export interface AdminCategory extends Category {
@@ -83,6 +84,35 @@ export interface AdminBanner extends Banner {
 }
 
 export type BannerPayload = Omit<AdminBanner, "id">;
+
+export interface CouponPayload {
+  code: string;
+  type: "PERCENT" | "FIXED";
+  value: number;
+  maxDiscount: number | null;
+  minSubtotal: number;
+  startsAt: string | null;
+  expiresAt: string | null;
+  usageLimit: number | null;
+  perCustomerLimit: number | null;
+  isActive: boolean;
+}
+
+export interface AdminCoupon extends CouponPayload {
+  id: string;
+  /** Orders placed with it, cancelled ones left out. */
+  usedCount: number;
+}
+
+export interface AdminReview {
+  id: string;
+  rating: number;
+  comment: string | null;
+  isHidden: boolean;
+  createdAt: string;
+  customer: { id: string; name: string; email: string };
+  product: { id: string; name: string; slug: string; image: string };
+}
 
 export interface AdminOrder extends Order {
   customer: { id: string; name: string; email: string };
@@ -113,7 +143,7 @@ export interface DashboardData {
   pendingOrders: number;
   customers: number;
   daily: DailySales[];
-  lowStock: Array<{ id: string; name: string; image: string; stock: number }>;
+  lowStock: Array<{ id: string; name: string; image: string; stock: number; soldOutSizes: string[] }>;
   recentOrders: AdminOrder[];
 }
 

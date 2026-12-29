@@ -72,6 +72,14 @@ export function OrderDetail({ orderNumber, justPlaced }: { orderNumber: string; 
                       {item.size && `Size ${item.size}, `}
                       {item.qty} × {formatMoney(item.unitPrice)}
                     </p>
+                    {order.status === "DELIVERED" && item.productId && (
+                      <Link
+                        href={`/product/${item.slug}#reviews`}
+                        className="inline-block py-1 text-sm font-semibold text-link underline underline-offset-4 hover:text-brand"
+                      >
+                        Review<span className="sr-only"> {item.name}</span>
+                      </Link>
+                    )}
                   </div>
                   <p className="font-bold lining-nums">{formatMoney(item.unitPrice * item.qty)}</p>
                 </li>
@@ -94,7 +102,13 @@ export function OrderDetail({ orderNumber, justPlaced }: { orderNumber: string; 
             </address>
           </Panel>
         </div>
-        <OrderSummary subtotal={order.subtotal} shippingFee={order.shippingFee} total={order.total}>
+        <OrderSummary
+          subtotal={order.subtotal}
+          discount={order.discount}
+          couponCode={order.couponCode}
+          shippingFee={order.shippingFee}
+          total={order.total}
+        >
           <p className="text-sm font-semibold text-muted">Cash on delivery</p>
           {canCancel && !confirming && (
             <Button variant="outline" className="w-full" onClick={() => setConfirming(true)}>

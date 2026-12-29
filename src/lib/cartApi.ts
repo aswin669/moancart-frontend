@@ -48,6 +48,14 @@ export async function removeCartItem(itemId: string): Promise<Cart> {
   return cartRequest(`/items/${encodeURIComponent(itemId)}`, "DELETE");
 }
 
+export async function applyCoupon(code: string): Promise<Cart> {
+  return cartRequest("/coupon", "POST", { code });
+}
+
+export async function removeCoupon(): Promise<Cart> {
+  return cartRequest("/coupon", "DELETE");
+}
+
 /** Moves the visitor's cart into the signed-in customer's. */
 export async function mergeCart(): Promise<Cart> {
   return cartRequest("/merge", "POST");

@@ -5,11 +5,15 @@ import { formatMoney } from "@/lib/utils";
 
 export function OrderSummary({
   subtotal,
+  discount,
+  couponCode,
   shippingFee,
   total,
   children,
 }: {
   subtotal: number;
+  discount: number;
+  couponCode?: string | null;
   shippingFee: number;
   total: number;
   children?: ReactNode;
@@ -22,6 +26,12 @@ export function OrderSummary({
           <dt className="text-muted">Subtotal</dt>
           <dd>{formatMoney(subtotal)}</dd>
         </div>
+        {discount > 0 && (
+          <div className="flex justify-between gap-3">
+            <dt className="min-w-0 break-words text-muted">Coupon {couponCode}</dt>
+            <dd className="whitespace-nowrap font-bold text-emerald-800">-{formatMoney(discount)}</dd>
+          </div>
+        )}
         <div className="flex justify-between">
           <dt className="text-muted">Delivery</dt>
           <dd>{shippingFee === 0 ? "Free" : formatMoney(shippingFee)}</dd>

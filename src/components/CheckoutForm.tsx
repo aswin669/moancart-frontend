@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
 
+import { CouponBox } from "@/components/CouponBox";
 import { OrderSummary } from "@/components/OrderSummary";
 import { Button, buttonClass, EmptyState, Field, FormError, Loading, Panel } from "@/components/ui";
 import { useShop } from "@/context/ShopContext";
@@ -90,7 +91,14 @@ export function CheckoutForm() {
         <h2 className="mb-2 mt-7 text-lg font-bold">Payment</h2>
         <p className="rounded-xl bg-sky/50 px-4 py-3 text-sm font-semibold">Cash on delivery</p>
       </Panel>
-      <OrderSummary subtotal={cart.subtotal} shippingFee={cart.shippingFee} total={cart.total}>
+      <OrderSummary
+        subtotal={cart.subtotal}
+        discount={cart.discount}
+        couponCode={cart.coupon?.code}
+        shippingFee={cart.shippingFee}
+        total={cart.total}
+      >
+        <CouponBox />
         {error && <FormError>{error}</FormError>}
         <Button type="submit" disabled={busy} className="w-full">
           {busy ? "Placing order..." : "Place order"}
